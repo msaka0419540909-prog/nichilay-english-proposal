@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NICHILAYMAGNET — Magnetic Interior Systems for Architecture &amp; Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0f0d;
+  --ink2: #3a3a36;
+  --ink3: #7a7a74;
+  --paper: #f7f5f0;
+  --white: #ffffff;
+  --steel: #c8c6be;
+  --steel-light: #e8e6df;
+  --accent: #1a3a2e;
+  --accent2: #2d6e50;
+  --accent-light: #e8f2ec;
+  --warn: #b84a1c;
+  --radius: 3px;
+  --radius-lg: 8px;
+  --serif: "DM Serif Display", serif;
+  --sans: "DM Sans", sans-serif;
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.6; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--steel-light);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 64px;
+  transition: box-shadow var(--transition);
+}
+nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.07); }
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-mark {
+  width: 32px; height: 32px; background: var(--accent);
+  display: flex; align-items: center; justify-content: center; border-radius: 2px;
+}
+.nav-logo-mark svg { width: 18px; height: 18px; fill: none; stroke: white; stroke-width: 2; }
+.nav-logo-text { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--ink); letter-spacing: .08em; text-transform: uppercase; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 13px; font-weight: 400; color: var(--ink2); text-decoration: none; letter-spacing: .03em; transition: color var(--transition); }
+.nav-links a:hover, .nav-links a.active { color: var(--accent); }
+.nav-cta {
+  background: var(--accent); color: var(--white);
+  font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  padding: 9px 20px; border-radius: var(--radius); text-decoration: none;
+  transition: background var(--transition);
+}
+.nav-cta:hover { background: var(--accent2); }
+
+/* PAGES */
+.page { display: none; min-height: 100vh; padding-top: 64px; }
+.page.active { display: block; }
+
+/* HERO */
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 64px); background: var(--white); }
+.hero-left {
+  padding: 5rem 3rem 5rem 4rem; display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid var(--steel-light);
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--accent2); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-eyebrow::before { content:""; width: 24px; height: 1px; background: var(--accent2); }
+.hero-h1 { font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: 1.15; color: var(--ink); margin-bottom: 1.75rem; }
+.hero-h1 em { font-style: italic; color: var(--accent); }
+.hero-body { font-size: 15px; color: var(--ink2); max-width: 420px; line-height: 1.8; margin-bottom: 2.5rem; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent); color: var(--white);
+  padding: 14px 28px; font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase;
+  border: none; border-radius: var(--radius); cursor: pointer; transition: background var(--transition);
+  text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: var(--accent2); }
+.btn-outline {
+  background: transparent; color: var(--ink);
+  padding: 13px 24px; font-size: 13px; font-weight: 400;
+  border: 1px solid var(--steel); border-radius: var(--radius);
+  cursor: pointer; transition: border-color var(--transition), color var(--transition);
+  text-decoration: none; display: inline-block;
+}
+.btn-outline:hover { border-color: var(--ink); color: var(--ink); }
+.hero-stats {
+  margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--steel-light);
+  display: flex; gap: 2.5rem;
+}
+.hero-stat-num { font-family: var(--serif); font-size: 2rem; color: var(--ink); display: block; }
+.hero-stat-label { font-size: 12px; color: var(--ink3); text-transform: uppercase; letter-spacing: .07em; }
+.hero-right {
+  background: var(--accent); position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 3rem;
+}
+.hero-right-photo {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80&fit=crop');
+  background-size: cover; background-position: center;
+  filter: brightness(0.38) saturate(0.7);
+}
+.hero-pattern {
+  position: absolute; inset: 0; opacity: .06;
+  background-image: repeating-linear-gradient(0deg, white 0px, white 1px, transparent 1px, transparent 32px),
+                    repeating-linear-gradient(90deg, white 0px, white 1px, transparent 1px, transparent 32px);
+}
+.hero-badge-stack { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
+.hero-badge {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-lg); padding: 16px 20px; backdrop-filter: blur(8px);
+}
+.hero-badge-title { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.hero-badge-val { font-size: 15px; font-weight: 400; color: white; }
+.hero-tag {
+  position: absolute; top: 2.5rem; right: 2.5rem; z-index: 2;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 11px; color: white; letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* SECTIONS */
+.section { padding: 6rem 4rem; }
+.section-alt { background: var(--white); }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--accent2); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
+}
+.section-eyebrow::before { content:""; width: 24px; height: 1px; background: var(--accent2); }
+.section-h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--ink); margin-bottom: 1rem; }
+.section-lead { font-size: 15px; color: var(--ink2); max-width: 580px; line-height: 1.8; margin-bottom: 3rem; }
+
+/* FEATURE CARDS */
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--steel-light); border: 1.5px solid var(--steel-light); border-radius: var(--radius-lg); overflow: hidden; }
+.feature-card { background: var(--white); padding: 2rem 1.75rem; transition: background var(--transition); }
+.feature-card:hover { background: var(--accent-light); }
+.feature-icon { width: 40px; height: 40px; background: var(--accent-light); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+.feature-icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+.feature-h3 { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: .6rem; }
+.feature-p { font-size: 13px; color: var(--ink3); line-height: 1.7; }
+
+/* PRODUCTS */
+.products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--steel-light); border: 1px solid var(--steel-light); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 3rem; }
+.product-card { background: var(--white); padding: 2rem; display: flex; flex-direction: column; gap: .75rem; cursor: pointer; transition: background var(--transition); }
+.product-card:hover { background: var(--paper); }
+.product-cat { font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent2); }
+.product-name { font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
+.product-desc { font-size: 13px; color: var(--ink2); line-height: 1.7; flex: 1; }
+.product-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .5rem; }
+.ptag { font-size: 11px; padding: 3px 10px; background: var(--accent-light); color: var(--accent); border-radius: 20px; }
+.ptag.fire { background: #fdf0ea; color: var(--warn); }
+.product-specs { margin-top: .75rem; border-top: 1px solid var(--steel-light); padding-top: .75rem; }
+.spec-row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; }
+.spec-label { color: var(--ink3); }
+.spec-val { color: var(--ink2); font-weight: 500; }
+
+/* APPLICATIONS */
+.app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.app-card { border: 1px solid var(--steel-light); border-radius: var(--radius-lg); overflow: hidden; background: var(--white); transition: box-shadow var(--transition); }
+.app-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+.app-banner { height: 140px; display: flex; align-items: flex-end; padding: 1.5rem; position: relative; overflow: hidden; }
+.app-banner-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.45) saturate(0.8); }
+.app-card:nth-child(1) .app-banner-bg { background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=700&q=80&fit=crop'); }
+.app-card:nth-child(2) .app-banner-bg { background-image: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=700&q=80&fit=crop'); }
+.app-card:nth-child(3) .app-banner-bg { background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80&fit=crop'); }
+.app-card:nth-child(4) .app-banner-bg { background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&q=80&fit=crop'); }
+.app-card .app-banner-bg::after {
+  content: ""; position: absolute; inset: 0; opacity: .04;
+  background-image: repeating-linear-gradient(45deg, white 0, white 1px, transparent 0, transparent 20px);
+}
+.app-banner-title { font-family: var(--serif); font-size: 1.5rem; color: white; position: relative; z-index: 1; }
+.app-banner-icon { position: absolute; top: 1.5rem; right: 1.5rem; z-index: 1; opacity: .4; }
+.app-banner-icon svg { width: 32px; height: 32px; stroke: white; fill: none; stroke-width: 1.2; }
+.app-body { padding: 1.5rem; }
+.app-desc { font-size: 13px; color: var(--ink2); line-height: 1.75; margin-bottom: 1rem; }
+.app-use-list { list-style: none; }
+.app-use-list li { font-size: 13px; color: var(--ink2); padding: 5px 0; border-bottom: 1px solid var(--steel-light); display: flex; gap: 8px; }
+.app-use-list li:last-child { border-bottom: none; }
+.app-use-list li::before { content: "->"; color: var(--accent2); flex-shrink: 0; }
+
+/* TECHNOLOGY */
+.tech-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.tech-timeline { border-left: 2px solid var(--steel-light); padding-left: 2rem; display: flex; flex-direction: column; gap: 2rem; }
+.tech-event { position: relative; }
+.tech-event::before { content: ""; position: absolute; left: -2.4rem; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+.tech-year { font-size: 11px; font-weight: 500; letter-spacing: .1em; color: var(--accent2); text-transform: uppercase; margin-bottom: 4px; }
+.tech-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.tech-desc { font-size: 13px; color: var(--ink3); line-height: 1.65; }
+.cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.cert-card { background: var(--white); border: 1px solid var(--steel-light); border-radius: var(--radius-lg); padding: 1.25rem; }
+.cert-icon { width: 36px; height: 36px; border-radius: var(--radius); background: var(--accent-light); display: flex; align-items: center; justify-content: center; margin-bottom: .75rem; }
+.cert-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+.cert-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+.cert-desc { font-size: 12px; color: var(--ink3); line-height: 1.6; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.stat-box { background: var(--accent); color: white; padding: 1.5rem 1.25rem; border-radius: var(--radius-lg); text-align: center; }
+.stat-box-num { font-family: var(--serif); font-size: 2.2rem; display: block; }
+.stat-box-label { font-size: 11px; opacity: .7; text-transform: uppercase; letter-spacing: .08em; }
+
+/* ABOUT */
+.about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.fact-row { display: flex; padding: 14px 0; border-bottom: 1px solid var(--steel-light); gap: 1.5rem; }
+.fact-label { font-size: 12px; color: var(--ink3); text-transform: uppercase; letter-spacing: .07em; min-width: 120px; padding-top: 2px; }
+.fact-val { font-size: 14px; color: var(--ink2); line-height: 1.6; }
+.offices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.5rem; }
+.office-card { background: var(--white); border: 1px solid var(--steel-light); border-radius: var(--radius); padding: .875rem 1rem; }
+.office-name { font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+.office-loc { font-size: 11px; color: var(--ink3); }
+.about-text p { font-size: 14px; color: var(--ink2); line-height: 1.85; margin-bottom: 1.25rem; }
+.global-badge { background: var(--accent); color: white; border-radius: var(--radius-lg); padding: 1.5rem; margin-top: 1.5rem; display: flex; gap: 1rem; align-items: flex-start; }
+.global-badge svg { width: 22px; height: 22px; stroke: white; fill: none; stroke-width: 1.5; flex-shrink: 0; margin-top: 2px; }
+.global-badge-title { font-size: 14px; font-weight: 500; color: white; margin-bottom: 4px; }
+.global-badge-text { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.7; }
+
+/* CONTACT */
+.contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+.contact-info h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); margin-bottom: 1rem; }
+.contact-info p { font-size: 14px; color: var(--ink2); line-height: 1.8; margin-bottom: 2rem; }
+.contact-detail { display: flex; flex-direction: column; gap: .75rem; }
+.contact-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; }
+.contact-row svg { width: 16px; height: 16px; stroke: var(--accent2); fill: none; stroke-width: 1.5; margin-top: 2px; flex-shrink: 0; }
+.contact-row span { color: var(--ink2); line-height: 1.6; }
+.contact-note { margin-top: 1.5rem; background: var(--accent-light); border-left: 3px solid var(--accent2); padding: 12px 16px; font-size: 13px; color: var(--accent); line-height: 1.7; }
+.form-card { background: var(--white); border: 1px solid var(--steel-light); border-radius: var(--radius-lg); padding: 2rem; }
+.form-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 1.5rem; }
+.form-group { margin-bottom: 1.25rem; }
+.form-label { display: block; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: var(--ink3); margin-bottom: .5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+input, select, textarea {
+  width: 100%; padding: 11px 14px; font-size: 14px; font-family: var(--sans);
+  border: 1px solid var(--steel); border-radius: var(--radius);
+  background: var(--paper); color: var(--ink);
+  transition: border-color var(--transition), background var(--transition);
+  outline: none; appearance: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent2); background: var(--white); }
+textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  width: 100%; padding: 14px; background: var(--accent); color: white;
+  font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  border: none; border-radius: var(--radius); cursor: pointer;
+  transition: background var(--transition); margin-top: .5rem;
+}
+.form-submit:hover { background: var(--accent2); }
+.form-disclaimer { font-size: 11px; color: var(--ink3); margin-top: .75rem; text-align: center; line-height: 1.6; }
+
+/* FOOTER */
+footer {
+  background: var(--ink); color: rgba(255,255,255,0.5);
+  padding: 3rem 4rem; display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-logo-mark { width: 28px; height: 28px; background: var(--accent2); border-radius: 2px; display: flex; align-items: center; justify-content: center; }
+.footer-logo-mark svg { width: 14px; height: 14px; fill: none; stroke: white; stroke-width: 2; }
+.footer-brand-text { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.8); letter-spacing: .1em; text-transform: uppercase; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color var(--transition); }
+.footer-links a:hover { color: rgba(255,255,255,0.8); }
+.footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.page.active .hero-left > * { animation: fadeUp .6s ease both; }
+.page.active .hero-left > *:nth-child(1) { animation-delay: .05s; }
+.page.active .hero-left > *:nth-child(2) { animation-delay: .12s; }
+.page.active .hero-left > *:nth-child(3) { animation-delay: .19s; }
+.page.active .hero-left > *:nth-child(4) { animation-delay: .26s; }
+.page.active .hero-left > *:nth-child(5) { animation-delay: .33s; }
+
+/* Photo hover effects */
+.photo-grid-item img { transition: transform .5s ease; }
+.photo-grid-item:hover img { transform: scale(1.04); }
+.app-banner-bg { transition: transform .5s ease; }
+.app-card:hover .app-banner-bg { transform: scale(1.05); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .tech-layout, .about-layout, .contact-layout, .app-grid { grid-template-columns: 1fr; }
+  .section { padding: 4rem 1.5rem; }
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a class="nav-logo" href="#" onclick="return showPage('home')">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M7 10h6M10 7v6"/></svg>
+    </div>
+    <span class="nav-logo-text">Nichilaymagnet</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="return showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a href="#" onclick="return showPage('products')" id="nav-products">Products</a></li>
+    <li><a href="#" onclick="return showPage('applications')" id="nav-applications">Applications</a></li>
+    <li><a href="#" onclick="return showPage('technology')" id="nav-technology">Technology &amp; Quality</a></li>
+    <li><a href="#" onclick="return showPage('about')" id="nav-about">About Us</a></li>
+  </ul>
+  <a class="nav-cta" href="#" onclick="return showPage('contact')">Inquiry / Contact</a>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Magnetic Interior Systems</div>
+      <h1 class="hero-h1">Walls that <em>hold, display<br>and inspire</em></h1>
+      <p class="hero-body">Nichilaymagnet transforms ordinary interior walls into magnetic, functional surfaces — for schools, hospitals, offices and retail spaces across Europe and beyond.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#" onclick="return showPage('products')">Explore Products</a>
+        <a class="btn-outline" href="#" onclick="return showPage('contact')">Request a Sample</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="hero-stat-num">55+</span><span class="hero-stat-label">Years of Innovation</span></div>
+        <div><span class="hero-stat-num">450+</span><span class="hero-stat-label">Patents &amp; IP</span></div>
+        <div><span class="hero-stat-num">173</span><span class="hero-stat-label">Specialists</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-photo"></div>
+      <div class="hero-pattern"></div>
+      <span class="hero-tag">Est. Osaka, Japan 1969</span>
+      <div class="hero-badge-stack">
+        <div class="hero-badge">
+          <div class="hero-badge-title">Flagship Product</div>
+          <div class="hero-badge-val">Magnetic Wall Panel System (Non-combustible certified)</div>
+        </div>
+        <div class="hero-badge">
+          <div class="hero-badge-title">Target Applications</div>
+          <div class="hero-badge-val">Schools &middot; Hospitals &middot; Offices &middot; Retail Interiors</div>
+        </div>
+        <div class="hero-badge">
+          <div class="hero-badge-title">Supply Model</div>
+          <div class="hero-badge-val">Wholesale / OEM / Custom Converting</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="section-inner">
+      <div class="section-eyebrow">Why Nichilaymagnet</div>
+      <h2 class="section-h2">Pioneers of magnetic architecture since 1969</h2>
+      <p class="section-lead">We invented Magnesheet&#174; in 1969 and SteelPaper&#174; in 1974 — both world firsts. Today, our magnetic interior systems are specified by architects, distributed by building material traders, and installed in environments that demand beauty, safety and longevity.</p>
+
+      <!-- Photo gallery strip -->
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-bottom:3rem;border-radius:var(--radius-lg);overflow:hidden;height:280px;">
+        <div style="position:relative;overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=900&q=80&fit=crop" alt="Modern interior with magnetic wall panels" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;">
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(transparent,rgba(15,15,13,0.7));color:white;font-size:12px;letter-spacing:.06em;text-transform:uppercase;">Magnetic wall panel installation</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="flex:1;overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=500&q=80&fit=crop" alt="Office interior with feature wall" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+          <div style="flex:1;overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1562516710-9f4cecc7f9b3?w=500&q=80&fit=crop" alt="Interior wall material texture close-up" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+        </div>
+        <div style="overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&q=80&fit=crop" alt="Hospital corridor interior" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <h3 class="feature-h3">Non-combustible certified</h3>
+          <p class="feature-p">Ministry of Land, Infrastructure and Transport (Japan) certified panels — meeting stringent fire-safety standards for public buildings and commercial spaces.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+          <h3 class="feature-h3">F&#9733;&#9733;&#9733;&#9733; Low emission</h3>
+          <p class="feature-p">Top-grade formaldehyde emission rating across our panel range — the highest standard for indoor air quality in Japan, aligned with European VOC expectations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg></div>
+          <h3 class="feature-h3">Custom converting &amp; OEM</h3>
+          <p class="feature-p">Laminating, adhesive coating, slitting, embossing — our factory in Yao, Osaka handles complex converting for distributors and OEM clients worldwide.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-eyebrow">Product Range</div>
+      <h2 class="section-h2">Magnetic systems for every interior challenge</h2>
+      <div class="feature-grid">
+        <div class="feature-card" style="cursor:pointer" onclick="showPage('products')">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+          <h3 class="feature-h3">Magnetic Wall Panels</h3>
+          <p class="feature-p">Decorative, non-combustible panels with built-in magnetic function. Suitable for living spaces, offices and public buildings.</p>
+        </div>
+        <div class="feature-card" style="cursor:pointer" onclick="showPage('products')">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M4 14h16M9 4v16"/></svg></div>
+          <h3 class="feature-h3">Steel Base Sheets</h3>
+          <p class="feature-p">Ultra-thin, scissor-cuttable steel foil sheets as underlays. The invisible layer that makes any wall magnetic.</p>
+        </div>
+        <div class="feature-card" style="cursor:pointer" onclick="showPage('products')">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 16s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="20" x2="4" y2="16"/></svg></div>
+          <h3 class="feature-h3">Magnetic Wallcoverings</h3>
+          <p class="feature-p">Fire-rated wallpaper and decorative films that adhere magnetically to steel surfaces — no adhesive, fully repositionable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div id="page-products" class="page">
+  <div class="section section-alt">
+    <div class="section-inner">
+      <div class="section-eyebrow">Product Catalogue</div>
+      <h2 class="section-h2">Magnetic building materials for European markets</h2>
+      <p class="section-lead">All products are manufactured at our Yao factory (Osaka) and have undergone rigorous quality control. Fire ratings, emission certifications and technical data sheets are available on request.</p>
+
+      <!-- Products visual header -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:2.5rem;border-radius:var(--radius-lg);overflow:hidden;height:180px;">
+        <div style="overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&q=80&fit=crop" alt="Magnetic wall panel texture" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div style="position:absolute;inset:0;background:rgba(26,58,46,0.3);display:flex;align-items:flex-end;padding:10px 12px;"><span style="color:white;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;">Wall Panels</span></div>
+        </div>
+        <div style="overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80&fit=crop" alt="Steel sheet material" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div style="position:absolute;inset:0;background:rgba(26,58,46,0.3);display:flex;align-items:flex-end;padding:10px 12px;"><span style="color:white;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;">Steel Base Sheets</span></div>
+        </div>
+        <div style="overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80&fit=crop" alt="Decorative wall covering interior" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div style="position:absolute;inset:0;background:rgba(26,58,46,0.3);display:flex;align-items:flex-end;padding:10px 12px;"><span style="color:white;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;">Wallcoverings</span></div>
+        </div>
+        <div style="overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1631049552057-403cdb8f0658?w=400&q=80&fit=crop" alt="Factory converting process" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div style="position:absolute;inset:0;background:rgba(26,58,46,0.3);display:flex;align-items:flex-end;padding:10px 12px;"><span style="color:white;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;">OEM Converting</span></div>
+        </div>
+      </div>
+
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-cat">Wall Panels — Category A</div>
+          <div class="product-name">Magnetic Wall Panel System</div>
+          <div class="product-desc">Decorative interior wall panels with integrated magnetic function. Available in a wide range of patterns and finishes. Non-combustible certified for use in schools, hospitals and public facilities.</div>
+          <div class="product-tags"><span class="ptag fire">Non-combustible</span><span class="ptag">F&#9733;&#9733;&#9733;&#9733;</span><span class="ptag">Magnetic</span></div>
+          <div class="product-specs">
+            <div class="spec-row"><span class="spec-label">Products</span><span class="spec-val">i-Panel, i-Funen Panel, MagPita Board</span></div>
+            <div class="spec-row"><span class="spec-label">Applications</span><span class="spec-val">Office, School, Hospital, Retail</span></div>
+            <div class="spec-row"><span class="spec-label">Spec sheet</span><span class="spec-val">Available on request</span></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-cat">Base Material — Category B</div>
+          <div class="product-name">Steel Base Sheet (SteelPaper&#174;)</div>
+          <div class="product-desc">World's first scissor-cuttable steel foil sheet developed in 1974. Applied behind wallcoverings or on substrates to create a magnetic surface anywhere. Available with or without adhesive backing.</div>
+          <div class="product-tags"><span class="ptag">Cuttable by scissors</span><span class="ptag">Adhesive / Non-adhesive</span></div>
+          <div class="product-specs">
+            <div class="spec-row"><span class="spec-label">Products</span><span class="spec-val">IronSheet, SteelPaper&#174;</span></div>
+            <div class="spec-row"><span class="spec-label">Thickness</span><span class="spec-val">50 &#181;m steel foil</span></div>
+            <div class="spec-row"><span class="spec-label">MOQ / OEM</span><span class="spec-val">Negotiable</span></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-cat">Wallcovering — Category C</div>
+          <div class="product-name">Magnetic Wallcovering &amp; Film</div>
+          <div class="product-desc">Fire-rated wallpaper and decorative films that magnetically attach to any steel surface — eliminating adhesive installation entirely. Fully repositionable and reusable. Ideal for display walls in retail and office environments.</div>
+          <div class="product-tags"><span class="ptag fire">Fire-rated</span><span class="ptag">Repositionable</span><span class="ptag">Decorative</span></div>
+          <div class="product-specs">
+            <div class="spec-row"><span class="spec-label">Products</span><span class="spec-val">Mag-Funen Cross, MagneDecor Sheet</span></div>
+            <div class="spec-row"><span class="spec-label">Applications</span><span class="spec-val">Office accent walls, Kitchen, Retail</span></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-cat">Accessories — Category D</div>
+          <div class="product-name">Magnetic Interior Accessories</div>
+          <div class="product-desc">High-strength magnetic furniture, storage units and display accessories that attach directly to magnetic walls without fixings or drilling. Designed for kitchens, sanitary areas and commercial interiors.</div>
+          <div class="product-tags"><span class="ptag">No drilling</span><span class="ptag">Repositionable</span></div>
+          <div class="product-specs">
+            <div class="spec-row"><span class="spec-label">Products</span><span class="spec-val">MagShale, MagWell, HeyaDeco Furniture</span></div>
+            <div class="spec-row"><span class="spec-label">Applications</span><span class="spec-val">Kitchen, Bathroom, Office, Display</span></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-cat">OEM / B2B — Category E</div>
+          <div class="product-name">Custom Converting Services</div>
+          <div class="product-desc">Our Yao factory offers full converting capabilities: dry lamination, adhesive coating, embossing, slitting and PUR lamination. We supply semi-finished magnetic materials to distributors, fabricators and OEM clients globally.</div>
+          <div class="product-tags"><span class="ptag">OEM available</span><span class="ptag">Custom specification</span></div>
+          <div class="product-specs">
+            <div class="spec-row"><span class="spec-label">Processes</span><span class="spec-val">Laminate / Adhesive / Emboss / Slit</span></div>
+            <div class="spec-row"><span class="spec-label">Lead time</span><span class="spec-val">TBD by volume &amp; spec</span></div>
+          </div>
+        </div>
+        <div class="product-card" style="background: var(--accent-light);">
+          <div class="product-cat" style="color:var(--accent)">Download &amp; Samples</div>
+          <div class="product-name" style="color:var(--accent)">Need specifications or samples?</div>
+          <div class="product-desc">Technical data sheets, compliance certificates and physical samples are available for qualified distributors and specifiers. Contact our international sales team.</div>
+          <div class="product-tags"><span class="ptag">PDF catalogue available</span></div>
+          <div style="margin-top: 1.25rem;">
+            <a class="btn-primary" href="#" onclick="return showPage('contact')" style="font-size:12px;padding:10px 20px">Request Sample / Spec Sheet</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPLICATIONS -->
+<div id="page-applications" class="page">
+  <div class="section section-alt">
+    <div class="section-inner">
+      <div class="section-eyebrow">Applications by Space</div>
+      <h2 class="section-h2">Designed for spaces that demand more from walls</h2>
+      <p class="section-lead">Architects and interior designers across Europe specify Nichilaymagnet systems where walls need to perform — displaying information, enabling flexible layouts and meeting the highest fire-safety standards.</p>
+      <div class="app-grid">
+        <div class="app-card">
+          <div class="app-banner">
+            <div class="app-banner-bg"></div>
+            <div class="app-banner-icon"><svg viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg></div>
+            <h3 class="app-banner-title">Education</h3>
+          </div>
+          <div class="app-body">
+            <p class="app-desc">From primary schools to universities — magnetic wall systems replace traditional pin-boards with a seamless, non-combustible surface that works with standard magnets.</p>
+            <ul class="app-use-list">
+              <li>Classroom display walls replacing corkboard</li>
+              <li>Library information walls</li>
+              <li>Corridor wayfinding and notice areas</li>
+              <li>Compliant with fire safety regulations for educational facilities</li>
+            </ul>
+          </div>
+        </div>
+        <div class="app-card">
+          <div class="app-banner">
+            <div class="app-banner-bg"></div>
+            <div class="app-banner-icon"><svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <h3 class="app-banner-title">Healthcare</h3>
+          </div>
+          <div class="app-body">
+            <p class="app-desc">Hospitals and clinics require surfaces that are hygienic, easy to update and fire-rated. Magnetic wall panels meet all three — information can be changed without tools or adhesives.</p>
+            <ul class="app-use-list">
+              <li>Patient room information boards</li>
+              <li>Nursing station display walls</li>
+              <li>Wayfinding in corridors</li>
+              <li>Non-combustible certified (mandatory in healthcare)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="app-card">
+          <div class="app-banner">
+            <div class="app-banner-bg"></div>
+            <div class="app-banner-icon"><svg viewBox="0 0 24 24"><path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg></div>
+            <h3 class="app-banner-title">Corporate Office</h3>
+          </div>
+          <div class="app-body">
+            <p class="app-desc">Flexible office interiors require walls that adapt. Magnetic panels enable teams to display, move and update content without damaging surfaces — ideal for agile workplaces.</p>
+            <ul class="app-use-list">
+              <li>Boardroom and meeting room feature walls</li>
+              <li>Open-plan collaboration spaces</li>
+              <li>Reception and brand display walls</li>
+              <li>Low-VOC, F&#9733;&#9733;&#9733;&#9733; rated for healthy indoor air</li>
+            </ul>
+          </div>
+        </div>
+        <div class="app-card">
+          <div class="app-banner">
+            <div class="app-banner-bg"></div>
+            <div class="app-banner-icon"><svg viewBox="0 0 24 24"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg></div>
+            <h3 class="app-banner-title">Retail &amp; Commercial</h3>
+          </div>
+          <div class="app-body">
+            <p class="app-desc">Retail environments demand rapid content change. Magnetic wall systems allow seasonal displays and promotional graphics to be updated in minutes without specialist labour.</p>
+            <ul class="app-use-list">
+              <li>Point-of-sale display walls</li>
+              <li>Seasonal promotional graphics</li>
+              <li>Shop-in-shop fixtures</li>
+              <li>SpaceWall free-layout system for large retail</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:2.5rem;text-align:center">
+        <a class="btn-primary" href="#" onclick="return showPage('contact')">Discuss your project with us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TECHNOLOGY -->
+<div id="page-technology" class="page">
+  <div class="section section-alt">
+    <div class="section-inner">
+      <div class="section-eyebrow">Technology &amp; Quality</div>
+      <h2 class="section-h2">55 years of magnetic material innovation</h2>
+      <p class="section-lead">Nichilaymagnet holds over 450 registered intellectual property rights across magnetics, building materials and processing technology. Our R&amp;D has produced multiple industry firsts — all from our headquarters and factory in Osaka, Japan.</p>
+      <div class="stat-row">
+        <div class="stat-box"><span class="stat-box-num">450+</span><span class="stat-box-label">Patents &amp; IP Rights</span></div>
+        <div class="stat-box"><span class="stat-box-num">55+</span><span class="stat-box-label">Years in operation</span></div>
+        <div class="stat-box"><span class="stat-box-num">173</span><span class="stat-box-label">Employees</span></div>
+      </div>
+      <div class="tech-layout" style="margin-top:3.5rem">
+        <div>
+          <h3 style="font-family:var(--serif);font-size:1.4rem;color:var(--ink);margin-bottom:1.5rem">Milestones in magnetic building materials</h3>
+          <div class="tech-timeline">
+            <div class="tech-event">
+              <div class="tech-year">1969</div>
+              <div class="tech-title">Invention of Magnesheet&#174; — a world first</div>
+              <div class="tech-desc">The original flexible magnetic sheet, still the foundation of our product range today.</div>
+            </div>
+            <div class="tech-event">
+              <div class="tech-year">1974</div>
+              <div class="tech-title">SteelPaper&#174; — world's first scissor-cuttable steel foil</div>
+              <div class="tech-desc">50 &#181;m steel foil laminated with paper, film or whiteboard materials. Enabled magnetic walls for the first time.</div>
+            </div>
+            <div class="tech-event">
+              <div class="tech-year">1997</div>
+              <div class="tech-title">MagWall System&#174; trademark registered</div>
+              <div class="tech-desc">Systematised the concept of paired magnetic wall base and surface — now the industry standard in Japan.</div>
+            </div>
+            <div class="tech-event">
+              <div class="tech-year">2004</div>
+              <div class="tech-title">Japan's first non-combustible Magnesheet&#174;</div>
+              <div class="tech-desc">Ministry of Land, Infrastructure and Transport certified. Patent granted. Enabled magnetic systems in public buildings, hospitals and schools.</div>
+            </div>
+            <div class="tech-event">
+              <div class="tech-year">2009 —</div>
+              <div class="tech-title">Recognised as Japan's leading magnetic wall material specialist</div>
+              <div class="tech-desc">Consistently the price-setter and technology leader in Japan's magnetic interior materials sector.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-family:var(--serif);font-size:1.4rem;color:var(--ink);margin-bottom:1.5rem">Certifications &amp; standards</h3>
+          <div class="cert-grid">
+            <div class="cert-card">
+              <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></div>
+              <div class="cert-title">Non-combustible certified</div>
+              <div class="cert-desc">Ministry of Land, Infrastructure and Transport (Japan). Applicable to i-Funen Panel, Mag-Funen Cross.</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+              <div class="cert-title">F&#9733;&#9733;&#9733;&#9733; Low Emission</div>
+              <div class="cert-desc">Top-grade formaldehyde emission standard. i-Panel, i-Funen Panel, BulletenSteely all certified.</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+              <div class="cert-title">450+ IP Rights</div>
+              <div class="cert-desc">Patents and registered trademarks covering magnetic materials, processing methods and application systems.</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M4 16s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="20" x2="4" y2="16"/></svg></div>
+              <div class="cert-title">CO&#8322; &amp; Environmental policy</div>
+              <div class="cert-desc">Waste magnetic material donated to 600+ schools annually. Non-combustible = no incineration requirement.</div>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem;background:var(--accent-light);border-radius:var(--radius-lg);padding:1.25rem 1.5rem">
+            <p style="font-size:13px;color:var(--accent);line-height:1.75"><strong>For European distributors:</strong> Full technical data sheets, material safety data sheets (MSDS) and compliance documentation are available to qualified trading partners. Please contact our international team.</p>
+            <a class="btn-outline" href="#" onclick="return showPage('contact')" style="margin-top:1rem;font-size:12px;padding:9px 18px;display:inline-block">Request Documentation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <div class="section section-alt">
+    <div class="section-inner">
+      <div class="section-eyebrow">About Nichilaymagnet</div>
+      <h2 class="section-h2">Japan's leading magnetic interior materials company</h2>
+      <p class="section-lead">Founded in Osaka in 1969, we are the originator of flexible magnetic sheet materials and the pioneer of magnetic interior wall systems. Today, 173 specialists work across our headquarters, five domestic offices and Yao factory.</p>
+
+      <!-- About photo banner -->
+      <div style="display:grid;grid-template-columns:3fr 2fr;gap:6px;margin-bottom:3rem;border-radius:var(--radius-lg);overflow:hidden;height:240px;">
+        <div style="position:relative;overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=900&q=80&fit=crop" alt="Manufacturing factory Osaka Japan" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(15,15,13,0.5) 0%,transparent 60%);display:flex;align-items:flex-end;padding:1.5rem 2rem;">
+            <div>
+              <div style="font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-bottom:4px;">Yao Factory — Osaka, Japan</div>
+              <div style="font-family:var(--serif);font-size:1.3rem;color:white;line-height:1.2;">Manufacturing excellence<br>since 1969</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="flex:1;overflow:hidden;position:relative;">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=500&q=80&fit=crop" alt="Quality control inspection" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:8px 12px;background:linear-gradient(transparent,rgba(15,15,13,0.6));color:white;font-size:11px;letter-spacing:.05em;text-transform:uppercase;">Quality control</div>
+          </div>
+          <div style="flex:1;overflow:hidden;position:relative;">
+            <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=500&q=80&fit=crop" alt="Material research and development" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:8px 12px;background:linear-gradient(transparent,rgba(15,15,13,0.6));color:white;font-size:11px;letter-spacing:.05em;text-transform:uppercase;">R&amp;D — 450+ patents</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-layout">
+        <div>
+          <h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--ink);margin-bottom:1.25rem">Company profile</h3>
+          <div>
+            <div class="fact-row"><div class="fact-label">Company</div><div class="fact-val">Nichilaymagnet Co., Ltd.<br><span style="font-size:12px;color:var(--ink3)">&#12491;&#12481;&#12524;&#12452;&#12510;&#12464;&#12493;&#12483;&#12488;&#26666;&#24335;&#20250;&#31038;</span></div></div>
+            <div class="fact-row"><div class="fact-label">Founded</div><div class="fact-val">October 1969, Osaka, Japan</div></div>
+            <div class="fact-row"><div class="fact-label">Incorporated</div><div class="fact-val">June 1971</div></div>
+            <div class="fact-row"><div class="fact-label">Capital</div><div class="fact-val">&#165;96,000,000</div></div>
+            <div class="fact-row"><div class="fact-label">Employees</div><div class="fact-val">173 (incl. 11 part-time, as of June 2024)</div></div>
+            <div class="fact-row"><div class="fact-label">CEO</div><div class="fact-val">Kiyoshi Maehashi</div></div>
+            <div class="fact-row"><div class="fact-label">HQ Address</div><div class="fact-val">1-18-11 Inadakamimachi, Higashiosaka, Osaka 577-0002, Japan</div></div>
+            <div class="fact-row"><div class="fact-label">Business</div><div class="fact-val">Manufacture, processing, sale and export of magnetic sheet materials, steel-base materials, magnetic interior systems and related products</div></div>
+          </div>
+          <div class="global-badge">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            <div>
+              <div class="global-badge-title">International presence</div>
+              <div class="global-badge-text">Associated companies: Magteria Co., Ltd. &middot; Nichibei Magnet Trading (Shanghai) &middot; Nichiray Magnet Hong Kong — supporting global supply and distribution partnerships.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="about-text">
+            <p>Nichilaymagnet was built on a single insight: that magnetic materials, properly engineered, could transform how interiors are designed and used. Our founder recognised that pairing magnetic surfaces with steel bases — the MagWall System&#174; — would change architecture.</p>
+            <p>We have pursued that vision for over five decades, accumulating more than 450 patents and IP registrations, and earning recognition as Japan's price-setter in magnetic interior materials. We were the first to achieve non-combustible certification for magnetic sheet materials, and the first to develop a scissor-cuttable steel foil underlay for wallcoverings.</p>
+            <p>Today we are actively expanding internationally, with trading companies and distributors in Europe our primary growth target. We offer wholesale supply, OEM processing and co-development partnerships for the right partners.</p>
+          </div>
+          <h3 style="font-family:var(--serif);font-size:1.2rem;color:var(--ink);margin:1.5rem 0 1rem">Offices in Japan</h3>
+          <div class="offices-grid">
+            <div class="office-card"><div class="office-name">Headquarters / Osaka</div><div class="office-loc">Higashiosaka, Osaka</div></div>
+            <div class="office-card"><div class="office-name">Tokyo Branch</div><div class="office-loc">Kameido, Koto-ku, Tokyo</div></div>
+            <div class="office-card"><div class="office-name">Sapporo Office</div><div class="office-loc">Shiroishi-ku, Sapporo</div></div>
+            <div class="office-card"><div class="office-name">Nagoya Office</div><div class="office-loc">Naka-ku, Nagoya</div></div>
+            <div class="office-card"><div class="office-name">Hiroshima Office</div><div class="office-loc">Nishi-ku, Hiroshima</div></div>
+            <div class="office-card"><div class="office-name">Fukuoka Office</div><div class="office-loc">Hakata-ku, Fukuoka</div></div>
+          </div>
+          <div style="margin-top:1.5rem;border:1px solid var(--steel-light);border-radius:var(--radius-lg);padding:1.25rem">
+            <div style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:.75rem">Contact</div>
+            <div class="contact-row"><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span style="font-size:13px;color:var(--ink2)">info@nichilaymagnet.co.jp</span></div>
+            <div class="contact-row" style="margin-top:.5rem"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><span style="font-size:13px;color:var(--ink2)">+81-6-6744-0911</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <div class="section section-alt">
+    <div class="section-inner">
+      <div class="section-eyebrow">Contact &amp; Inquiry</div>
+      <h2 class="section-h2">Let's talk about your project or distribution needs</h2>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <h3>We welcome enquiries from European distributors, traders and design professionals</h3>
+          <p>Whether you are exploring a wholesale partnership, looking to specify our products in a project, or need samples and technical documentation — our international team will respond within 3 business days.</p>
+          <div class="contact-detail">
+            <div class="contact-row"><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span>info@nichilaymagnet.co.jp</span></div>
+            <div class="contact-row"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><span>+81-6-6744-0911 (HQ, Osaka, Japan)</span></div>
+            <div class="contact-row"><svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>1-18-11 Inadakamimachi, Higashiosaka, Osaka 577-0002, Japan</span></div>
+          </div>
+          <div class="contact-note">We aim to respond to all international enquiries within <strong>3 business days</strong> (Japan Standard Time, UTC+9). Product samples and documentation are available for qualified trading partners and specifiers.</div>
+          <div style="margin-top:1.5rem;border:1px solid var(--steel-light);border-radius:var(--radius-lg);padding:1.25rem">
+            <div style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:.75rem">Associated companies</div>
+            <div style="font-size:13px;color:var(--ink2);line-height:1.8">Magteria Co., Ltd. (Japan)<br>Nichibei Magnet Trading (Shanghai)<br>Nichiray Magnet Hong Kong</div>
+          </div>
+        </div>
+        <div class="form-card">
+          <div class="form-title">Send us an enquiry</div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First name *</label><input type="text" placeholder="John"></div>
+            <div class="form-group"><label class="form-label">Last name *</label><input type="text" placeholder="Smith"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Company name *</label><input type="text" placeholder="Your company"></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Email *</label><input type="email" placeholder="you@company.com"></div>
+            <div class="form-group">
+              <label class="form-label">Country *</label>
+              <select>
+                <option value="">Select country</option>
+                <option>Germany</option><option>France</option><option>United Kingdom</option>
+                <option>Netherlands</option><option>Belgium</option><option>Switzerland</option>
+                <option>Austria</option><option>Italy</option><option>Spain</option>
+                <option>Sweden</option><option>Denmark</option><option>Norway</option>
+                <option>Finland</option><option>Poland</option><option>Other Europe</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Enquiry type</label>
+            <select>
+              <option>Wholesale / Distribution partnership</option>
+              <option>Product samples request</option>
+              <option>Technical documentation / Spec sheets</option>
+              <option>OEM / Custom converting</option>
+              <option>Project specification (Architect / Designer)</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Message *</label><textarea placeholder="Please describe your enquiry — products of interest, intended application, volume estimate or any specific technical requirements."></textarea></div>
+          <button class="form-submit" onclick="handleSubmit(event)">Send Enquiry</button>
+          <div class="form-disclaimer">Your information will be used solely to respond to your enquiry and will not be shared with third parties.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <div class="footer-logo-mark"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"/></svg></div>
+    <span class="footer-brand-text">Nichilaymagnet Co., Ltd.</span>
+  </div>
+  <div class="footer-links">
+    <a href="#" onclick="return showPage('home')">Home</a>
+    <a href="#" onclick="return showPage('products')">Products</a>
+    <a href="#" onclick="return showPage('applications')">Applications</a>
+    <a href="#" onclick="return showPage('technology')">Technology</a>
+    <a href="#" onclick="return showPage('about')">About</a>
+    <a href="#" onclick="return showPage('contact')">Contact</a>
+  </div>
+  <div class="footer-copy">&copy; 2025 Nichilaymagnet Co., Ltd. All rights reserved. Osaka, Japan.</div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.nav-links a').forEach(function(a){ a.classList.remove('active'); });
+  var el = document.getElementById('page-' + id);
+  if (el) { el.classList.add('active'); window.scrollTo(0,0); }
+  var nav = document.getElementById('nav-' + id);
+  if (nav) nav.classList.add('active');
+  return false;
+}
+window.addEventListener('scroll', function() {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
+});
+function handleSubmit(e) {
+  var btn = e.target;
+  btn.textContent = 'Enquiry sent — we will be in touch within 3 business days';
+  btn.style.background = '#0f6e56';
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>
